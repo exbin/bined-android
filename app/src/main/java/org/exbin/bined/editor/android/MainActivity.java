@@ -265,6 +265,10 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
         initKeyPanel();
         LayoutInflater inflater = getLayoutInflater();
         searchStatusPanel = inflater.inflate(R.layout.search_panel, null);
+        Button prevButton = searchStatusPanel.findViewById(R.id.previousMatchButton);
+        prevButton.setOnTouchListener(new RepeatListener(this::buttonActionPreviousMatch));
+        Button nextButton = searchStatusPanel.findViewById(R.id.nextMatchButton);
+        nextButton.setOnTouchListener(new RepeatListener(this::buttonActionNextMatch));
         basicValuesInspectorView = findViewById(R.id.basic_values_inspector);
         setSupportActionBar(toolbar);
 
@@ -1513,7 +1517,12 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
 
     public void buttonActionPreviousMatch(View view) {
         SearchCodeAreaColorAssessor searchAssessor = CodeAreaAndroidUtils.findColorAssessor((ColorAssessorPainterCapable) codeArea.getPainter(), SearchCodeAreaColorAssessor.class);
-        searchAssessor.setCurrentMatchIndex(searchAssessor.getCurrentMatchIndex() - 1);
+        int currentMatchIndex = searchAssessor.getCurrentMatchIndex();
+        if (currentMatchIndex == 0) {
+            return;
+        }
+
+        searchAssessor.setCurrentMatchIndex(currentMatchIndex - 1);
         updateSearchStatusPanel(searchAssessor.getCurrentMatchIndex(), searchAssessor.getMatches().size());
         SearchMatch currentMatch = searchAssessor.getCurrentMatch();
         if (currentMatch != null) {
@@ -1524,8 +1533,14 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
 
     public void buttonActionNextMatch(View view) {
         SearchCodeAreaColorAssessor searchAssessor = CodeAreaAndroidUtils.findColorAssessor((ColorAssessorPainterCapable) codeArea.getPainter(), SearchCodeAreaColorAssessor.class);
-        searchAssessor.setCurrentMatchIndex(searchAssessor.getCurrentMatchIndex() + 1);
-        updateSearchStatusPanel(searchAssessor.getCurrentMatchIndex(), searchAssessor.getMatches().size());
+        int matchesCount = searchAssessor.getMatches().size();
+        int currentMatchIndex = searchAssessor.getCurrentMatchIndex();
+        if (currentMatchIndex >= matchesCount - 1) {
+            return;
+        }
+
+        searchAssessor.setCurrentMatchIndex(currentMatchIndex + 1);
+        updateSearchStatusPanel(searchAssessor.getCurrentMatchIndex(), matchesCount);
         SearchMatch currentMatch = searchAssessor.getCurrentMatch();
         if (currentMatch != null) {
             codeArea.revealPosition(searchAssessor.getCurrentMatch().getPosition(), 0, codeArea.getActiveSection());

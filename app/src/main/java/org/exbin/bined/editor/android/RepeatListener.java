@@ -60,6 +60,7 @@ public class RepeatListener implements OnTouchListener {
             case MotionEvent.ACTION_DOWN:
                 stopRepeating();
                 touchedView = view;
+                view.setPressed(true);
                 // Trigger immediate initial click
                 clickListener.onClick(view);
                 // Schedule the first repeating step after the initial long-press delay
