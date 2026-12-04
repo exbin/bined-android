@@ -33,6 +33,7 @@ import org.exbin.bined.operation.command.BinaryDataAppendableCommand;
 import org.exbin.bined.operation.BinaryDataAppendableOperation;
 import org.exbin.bined.operation.BinaryDataUndoableOperation;
 import org.exbin.bined.android.CodeAreaCore;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Command for editing data in text mode.
@@ -42,7 +43,7 @@ public class EditCharDataCommand extends EditDataCommand implements BinaryDataAp
 
     protected final EditOperationType editOperationType;
     protected BinaryDataCommandPhase phase = BinaryDataCommandPhase.CREATED;
-    protected BinaryDataUndoableOperation activeOperation;
+    protected @Nullable BinaryDataUndoableOperation activeOperation;
     protected CodeAreaCaretPosition afterCaretPosition;
 
     public EditCharDataCommand(CodeAreaCore codeArea, EditOperationType editOperationType, long position, char charData) {

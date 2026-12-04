@@ -32,8 +32,7 @@ public enum CodeAreaNonprintablesColorType implements CodeAreaColorType {
     NONPRINTABLES_BACKGROUND(CodeAreaBasicColors.TEXT_BACKGROUND.getId(), NonprintableCodeAreaColorsGroup.NONPRINTABLES);
 
     private final String typeId;
-    @Nullable
-    private final CodeAreaColorGroup group;
+    private final @Nullable CodeAreaColorGroup group;
 
     private CodeAreaNonprintablesColorType(String typeId, @Nullable CodeAreaColorGroup group) {
         this.typeId = typeId;

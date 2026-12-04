@@ -48,9 +48,9 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public class CodeAreaTableMapAssessor implements CodeAreaCharAssessor {
 
-    protected final CodeAreaCharAssessor parentAssessor;
+    protected final @Nullable CodeAreaCharAssessor parentAssessor;
 
-    protected char[] charMapping = null;
+    protected char @Nullable [] charMapping = null;
 
     protected long dataSize;
     protected int maxBytesPerChar;
@@ -58,7 +58,7 @@ public class CodeAreaTableMapAssessor implements CodeAreaCharAssessor {
     protected Charset charset;
     private CharsetDecoder decoder;
     private ByteBuffer byteBuffer;
-    private CharBuffer charBuffer = null;
+    private @Nullable CharBuffer charBuffer = null;
 
     protected boolean useTable = false;
     protected final Map<Integer, Character> characterTable = new HashMap<>();
@@ -266,8 +266,7 @@ public class CodeAreaTableMapAssessor implements CodeAreaCharAssessor {
         return characterTable;
     }
 
-    @Nullable
-    public byte[] translateKey(char key) {
+    public byte @Nullable [] translateKey(char key) {
         Integer code = keyPressTable.get(key);
         if (code == null) {
             return null;
@@ -286,7 +285,7 @@ public class CodeAreaTableMapAssessor implements CodeAreaCharAssessor {
     }
 
     /**
-     * Precomputes widths for basic ascii characters.
+     * Precomputes widths for basic ASCII characters.
      */
     private void buildCharMapping() {
         charMapping = new char[256];

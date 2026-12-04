@@ -21,7 +21,7 @@ import org.exbin.bined.component.StatusDocumentSizeFormat;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Status panel options.
+ * Status options.
  */
 @NullMarked
 public interface StatusOptions {

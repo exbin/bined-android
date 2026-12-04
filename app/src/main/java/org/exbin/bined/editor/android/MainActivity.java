@@ -566,7 +566,7 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
                 if (fileUri != null) {
                     releaseFile(() -> {
                         try {
-                            fileHandler.openFile(getContentResolver(), fileUri, appPreferences.getEditorPreferences().getFileHandlingMode());
+                            fileHandler.openFile(getContentResolver(), fileUri, appPreferences.getEditorPreferences().getFileProcessingMode());
                             // Content should be opened as unspecified file
                             if (ContentResolver.SCHEME_CONTENT.equals(scheme)) {
                                 fileHandler.clearFileUri();
@@ -824,7 +824,7 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
 
         if (id == R.id.action_new) {
             releaseFile(() -> {
-                fileHandler.setNewData(appPreferences.getEditorPreferences().getFileHandlingMode());
+                fileHandler.setNewData(appPreferences.getEditorPreferences().getFileProcessingMode());
             });
 
             return true;
@@ -1326,7 +1326,7 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
         }
 
         try {
-            fileHandler.openFile(getContentResolver(), data.getData(), appPreferences.getEditorPreferences().getFileHandlingMode());
+            fileHandler.openFile(getContentResolver(), data.getData(), appPreferences.getEditorPreferences().getFileProcessingMode());
             updateStatus();
         } catch (Throwable tw) {
             reportException(tw);
@@ -1380,7 +1380,7 @@ public class MainActivity extends AppCompatActivity implements FileDialog.OnFile
             switch (fallbackFileType) {
                 case FILE:
                     try {
-                        fileHandler.openFile(getContentResolver(), Uri.fromFile(file), appPreferences.getEditorPreferences().getFileHandlingMode());
+                        fileHandler.openFile(getContentResolver(), Uri.fromFile(file), appPreferences.getEditorPreferences().getFileProcessingMode());
                         updateStatus();
                     } catch (Throwable tw) {
                         reportException(tw);

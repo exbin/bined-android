@@ -150,7 +150,7 @@ public class SettingsActivity extends AppCompatActivity implements
         HeaderFragment fragment = (HeaderFragment) getSupportFragmentManager().findFragmentByTag("header_fragment");
         // Save to preferences
         EditorPreferences editorPreferences = getAppPreferences().getEditorPreferences();
-        editorPreferences.setFileHandlingMode(FileProcessingMode.valueOf(((ListPreference) fragment.findPreference(HeaderFragment.FILE_HANDLING_MODE)).getValue().toUpperCase()));
+        editorPreferences.setFileProcessingMode(FileProcessingMode.valueOf(((ListPreference) fragment.findPreference(HeaderFragment.FILE_HANDLING_MODE)).getValue().toUpperCase()));
         editorPreferences.setKeysPanelMode(KeysPanelMode.valueOf(((ListPreference) fragment.findPreference(HeaderFragment.KEYS_PANEL_MODE)).getValue().toUpperCase()));
         editorPreferences.setDataInspectorMode(DataInspectorMode.valueOf(((ListPreference) fragment.findPreference(HeaderFragment.DATA_INSPECTOR_MODE)).getValue().toUpperCase()));
 

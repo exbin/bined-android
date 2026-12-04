@@ -51,6 +51,5 @@ tasks.withType(JavaCompile).configureEach {
 
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
-    compileOnly "com.google.code.findbugs:jsr305:3.0.2"
     implementation "com.google.android.material:material:${materialVersion}"
 }

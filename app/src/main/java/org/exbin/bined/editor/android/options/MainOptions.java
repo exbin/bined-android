@@ -18,7 +18,7 @@ package org.exbin.bined.editor.android.options;
 import org.jspecify.annotations.NullMarked;
 
 /**
- * Application preferences.
+ * Application main options.
  */
 @NullMarked
 public interface MainOptions {

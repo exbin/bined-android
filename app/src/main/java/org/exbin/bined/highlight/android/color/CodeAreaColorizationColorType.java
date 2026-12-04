@@ -33,8 +33,7 @@ public enum CodeAreaColorizationColorType implements CodeAreaColorType {
     UPPER_CODES_BACKGROUND("upperCodesBackground", ColorizationCodeAreaColorsGroup.COLORIZATION);
 
     private final String typeId;
-    @Nullable
-    private final CodeAreaColorGroup group;
+    private final @Nullable CodeAreaColorGroup group;
 
     private CodeAreaColorizationColorType(String typeId, @Nullable CodeAreaColorGroup group) {
         this.typeId = typeId;

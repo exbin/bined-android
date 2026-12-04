@@ -27,8 +27,6 @@ import com.rustamg.filedialogs.utils.KeyboardUtils;
 import java.io.File;
 import java.io.FileFilter;
 
-import javax.annotation.Nullable;
-
 
 /**
  * Created at 31/01/15 12:27
@@ -73,8 +71,8 @@ public abstract class FileDialog extends DialogFragment implements FileListAdapt
     }
 
     @Override
-    public View onCreateView(LayoutInflater inflater, @Nullable ViewGroup container,
-            @Nullable Bundle savedInstanceState) {
+    public View onCreateView(LayoutInflater inflater, ViewGroup container,
+            Bundle savedInstanceState) {
 
         //        getDialog().getWindow().requestFeature(Window.FEATURE_NO_TITLE);
 
@@ -82,7 +80,7 @@ public abstract class FileDialog extends DialogFragment implements FileListAdapt
     }
 
     @Override
-    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+    public void onViewCreated(View view, Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
 

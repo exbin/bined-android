@@ -353,10 +353,10 @@ public class BasicValuesInspector {
         return false;
     }
 
-    private boolean characterTextFieldKeyReleased(TextView v, int actionId, KeyEvent event) {
+    private boolean characterTextFieldKeyReleased(TextView view, int actionId, KeyEvent event) {
         if (isEnterValue(actionId, event) && isEditable()) {
             try {
-                String characterText = ((EditText) view.findViewById(R.id.editTextCharacter)).getText().toString();
+                String characterText = ((EditText) this.view.findViewById(R.id.editTextCharacter)).getText().toString();
                 if (characterText.isEmpty()) {
                     throw new InputMismatchException("Empty value not valid");
                 }
@@ -378,10 +378,10 @@ public class BasicValuesInspector {
         return false;
     }
 
-    private boolean stringTextFieldKeyReleased(TextView v, int actionId, KeyEvent event) {
+    private boolean stringTextFieldKeyReleased(TextView view, int actionId, KeyEvent event) {
         if (isEnterValue(actionId, event) && isEditable()) {
             try {
-                String characterText = ((EditText) view.findViewById(R.id.editTextString)).getText().toString();
+                String characterText = ((EditText) this.view.findViewById(R.id.editTextString)).getText().toString();
                 if (characterText.isEmpty()) {
                     throw new InputMismatchException("Empty value not valid");
                 }

@@ -65,7 +65,7 @@ public interface CodeAreaOptions {
 
     void setRowWrappingMode(RowWrappingMode rowWrappingMode);
 
-    void setShowNonprintables(boolean showUnprintables);
+    void setShowNonprintables(boolean showNonprintables);
 
     void setViewMode(CodeAreaViewMode viewMode);
 }

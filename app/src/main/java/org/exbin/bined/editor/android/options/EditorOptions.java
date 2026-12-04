@@ -27,7 +27,7 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public interface EditorOptions {
 
-    FileProcessingMode getFileHandlingMode();
+    FileProcessingMode getFileProcessingMode();
 
     KeysPanelMode getKeysPanelMode();
 
@@ -37,7 +37,7 @@ public interface EditorOptions {
 
     DataInspectorMode getDataInspectorMode();
 
-    void setFileHandlingMode(FileProcessingMode fileProcessingMode);
+    void setFileProcessingMode(FileProcessingMode fileProcessingMode);
 
     void setKeysPanelMode(KeysPanelMode keysPanelMode);
 

@@ -23,6 +23,7 @@ import org.exbin.bined.capability.CaretCapable;
 import org.exbin.bined.capability.EditModeCapable;
 
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
  * Paste data command.
@@ -30,8 +31,8 @@ import org.jspecify.annotations.NullMarked;
 @NullMarked
 public class PasteDataCommand extends CodeAreaCommand {
 
-    protected CodeAreaCommand modifyCommand = null;
-    protected CodeAreaCommand insertCommand = null;
+    protected @Nullable CodeAreaCommand modifyCommand = null;
+    protected @Nullable CodeAreaCommand insertCommand = null;
     protected BinaryData pastedData;
 
     public PasteDataCommand(CodeAreaCore codeArea, BinaryData pastedData) {

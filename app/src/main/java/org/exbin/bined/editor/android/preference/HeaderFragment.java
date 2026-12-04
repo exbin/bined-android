@@ -46,7 +46,7 @@ public class HeaderFragment extends PreferenceFragmentCompat {
         EditorPreferences editorPreferences = activity.getAppPreferences().getEditorPreferences();
         findPreference(APPEARANCE_GROUP).setFragment(AppearanceFragment.class.getCanonicalName());
         findPreference(VIEW_GROUP).setFragment(ViewFragment.class.getCanonicalName());
-        ((ListPreference) findPreference(FILE_HANDLING_MODE)).setValue(editorPreferences.getFileHandlingMode().name().toLowerCase());
+        ((ListPreference) findPreference(FILE_HANDLING_MODE)).setValue(editorPreferences.getFileProcessingMode().name().toLowerCase());
         ((ListPreference) findPreference(KEYS_PANEL_MODE)).setValue(editorPreferences.getKeysPanelMode().name().toLowerCase());
         ((ListPreference) findPreference(DATA_INSPECTOR_MODE)).setValue(editorPreferences.getDataInspectorMode().name().toLowerCase());
     }

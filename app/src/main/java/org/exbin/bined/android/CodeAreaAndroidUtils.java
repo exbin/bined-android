@@ -17,15 +17,9 @@ package org.exbin.bined.android;
 
 import android.content.ClipData;
 import android.content.ClipDescription;
-import android.content.ContentProvider;
-import android.content.ContentProviderClient;
-import android.content.ContentResolver;
-import android.content.ContentValues;
 import android.content.Context;
-import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.Rect;
-import android.net.Uri;
 import android.view.KeyEvent;
 
 import org.exbin.auxiliary.binary_data.BinaryData;
@@ -35,14 +29,13 @@ import org.exbin.bined.CodeCharactersCase;
 import org.exbin.bined.CodeType;
 import org.exbin.bined.android.capability.CharAssessorPainterCapable;
 import org.exbin.bined.android.capability.ColorAssessorPainterCapable;
+import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.Charset;
 import java.util.Arrays;
-
-import org.jspecify.annotations.Nullable;
-import org.jspecify.annotations.NullMarked;
 
 /**
  * Hexadecimal editor component android utilities.

@@ -11,8 +11,6 @@ import androidx.appcompat.widget.AppCompatEditText;
 
 import java.io.File;
 
-import javax.annotation.Nullable;
-
 
 /**
  * Created at 31/01/15 12:07
@@ -31,7 +29,7 @@ public class SaveFileDialog extends FileDialog implements Toolbar.OnMenuItemClic
     }
 
     @Override
-    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+    public void onViewCreated(View view, Bundle savedInstanceState) {
 
         super.onViewCreated(view, savedInstanceState);
 

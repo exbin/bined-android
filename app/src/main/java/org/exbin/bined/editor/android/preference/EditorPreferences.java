@@ -46,7 +46,7 @@ public class EditorPreferences implements EditorOptions {
     }
 
     @Override
-    public FileProcessingMode getFileHandlingMode() {
+    public FileProcessingMode getFileProcessingMode() {
         FileProcessingMode defaultFileProcessingMode = FileProcessingMode.MEMORY;
         try {
             return FileProcessingMode.valueOf(optionsStorage.get(PREFERENCES_FILE_HANDLING_MODE, defaultFileProcessingMode.name()).toUpperCase());
@@ -73,7 +73,7 @@ public class EditorPreferences implements EditorOptions {
     }
 
     @Override
-    public void setFileHandlingMode(FileProcessingMode fileProcessingMode) {
+    public void setFileProcessingMode(FileProcessingMode fileProcessingMode) {
         optionsStorage.put(PREFERENCES_FILE_HANDLING_MODE, fileProcessingMode.name());
     }
 

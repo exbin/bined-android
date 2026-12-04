@@ -60,9 +60,8 @@ public class BinaryStatusHandler implements BinaryStatusApi {
     private int decimalSpaceGroupSize = DEFAULT_DECIMAL_SPACE_GROUP_SIZE;
     private int hexadecimalSpaceGroupSize = DEFAULT_HEXADECIMAL_SPACE_GROUP_SIZE;
 
-    private EditOperation editOperation;
     private @Nullable CodeAreaCaretPosition caretPosition;
-    private SelectionRange selectionRange;
+    private @Nullable SelectionRange selectionRange;
     private long documentSize;
     private long initialDocumentSize;
 
@@ -151,8 +150,6 @@ public class BinaryStatusHandler implements BinaryStatusApi {
 
     @Override
     public void setEditMode(EditMode editMode, EditOperation editOperation) {
-        this.editOperation = editOperation;
-
         final TextView editModeLabel = (TextView) app.findViewById(R.id.editModeLabel);
 
         switch (editMode) {
